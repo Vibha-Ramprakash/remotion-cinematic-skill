@@ -201,7 +201,7 @@ remotion-cinematic-skill/
 │
 ├── SKILL.md                              # Claude's orchestrator
 ├── README.md                             # This file
-├── LICENSE                               # MIT
+├── LICENSE                               # Free to use, not to resell
 │
 ├── starter/                              # The Remotion project you copy
 │   ├── package.json                      # All 5 packages pinned to same version
@@ -399,7 +399,7 @@ The reference build this skill was extracted from. 24-second product video for a
 - Intake + storyboard prompts
 - 1 example (Beeny)
 - Starter project with render scripts
-- MIT license, GitHub-ready
+- Free to use, not to resell (see Licence)
 
 ### v1.1 (next)
 - 2-3 additional brand examples (SaaS, consumer, fintech)
@@ -450,7 +450,15 @@ Code style: TypeScript strict mode, React function components, Remotion 4.0+ API
 - [@remotion/noise](https://www.remotion.dev/noise) — fluid gradient backgrounds
 - [@remotion/transitions](https://www.remotion.dev/transitions), [@remotion/shapes](https://www.remotion.dev/shapes), [@remotion/paths](https://www.remotion.dev/paths) — utility packages
 
-**License:** MIT — use commercially, fork freely. Attribution appreciated, not required.
+**Licence: free to use, not to resell**
+
+- ✅ Use this skill to make your own videos and content, including paid client and brand work
+- ✅ Change it for your own use
+- ❌ Don't sell it, repackage it, or build it into a product, course, template pack, plugin or app that competes with it or with Hop Studio
+
+This covers every version in this repo, including the ones published before 28 November 2026. None of them are for resale.
+
+Licence: [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0), full text in [`LICENSE`](LICENSE). Want to use it inside something you sell? Message me on Instagram first: [@vibha.in.progress](https://instagram.com/vibha.in.progress)
 
 ---
 
