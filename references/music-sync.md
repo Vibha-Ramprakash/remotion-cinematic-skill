@@ -9,7 +9,7 @@ Frames per bar = (60 / BPM) × 4 beats × 30fps
 Frames per phrase = Frames per bar × 4 bars
 ```
 
-| BPM | Frames per bar | Frames per phrase | Vibe |
+| BPM | First bar boundary (frames) | First phrase boundary (frames) | Vibe |
 |---|---|---|---|
 | 90 | 80 | 320 | Calm, deliberate |
 | 110 | 65 | 261 | Comfortable, mid-energy |
@@ -17,7 +17,7 @@ Frames per phrase = Frames per bar × 4 bars
 | 128 | 56 | 225 | Dance/upbeat |
 | 140 | 51 | 206 | Driving, aggressive |
 
-The skill exports `FRAMES_PER_BAR` and `FRAMES_PER_PHRASE` from `tokens.ts` based on your set BPM.
+The starter exports `FRAMES_PER_BAR` and `FRAMES_PER_PHRASE` from `tokens.ts` as spacing estimates. Use absolute boundaries for cuts when a bar spans a fractional number of frames.
 
 ## Trimming silent intro
 
@@ -38,13 +38,20 @@ How to find the right `startFrom`:
 
 ## Snap scene cuts to bars
 
-Identify bar boundaries: 0, `FRAMES_PER_BAR`, `2×FRAMES_PER_BAR`, etc.
+Number the first downbeat 0 after trimming. For a constant-tempo track in 4/4, convert each absolute bar boundary into a frame, then round once. Read the FPS from the composition. If the first downbeat is intentionally delayed, add its timeline frame.
+
+```ts
+const barBoundary = (bar: number, bpm: number, fps: number, firstDownbeat = 0) =>
+  firstDownbeat + Math.round((bar * 4 * 60 * fps) / bpm);
+```
+
+At 128 BPM and 30 fps, one bar is 56.25 frames. The first phrase lands at frame 225, and bar 24 lands at frame 1350. Repeating a fixed 56-frame bar puts those cuts at 224 and 1344, six frames early by bar 24. Use the difference between consecutive boundaries for each shot's frame duration. If the recording changes tempo or has uneven downbeats, mark their actual timestamps in the timeline.
 
 Place scene Sequences so their `from + durationInFrames` lands on (or within 4-6 frames of) a bar boundary. The 4-6 frame tolerance is masked by the 8-frame scene crossfade.
 
 ## Phrase-level cuts (bigger transitions)
 
-For major narrative shifts (problem→solution, demo→payoff), cut on **phrase** boundaries (every 4 bars). The audience feels these as natural breath points.
+For major narrative shifts (problem→solution, demo→payoff), cut on **phrase** boundaries with `barBoundary(4 * phrase, bpm, fps)`. The audience feels these as natural breath points.
 
 ## What "music-aware" doesn't mean
 
